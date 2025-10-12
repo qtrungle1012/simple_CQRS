@@ -9,10 +9,11 @@ using StockApi.Application.Features.Users.Queries.GetUser;
 using StockApi.Application.Features.Users.Queries.GetUserById;
 using StockApi.WebApi.Contracts.Common;
 
-namespace StockApi.WebApi.Controllers
+namespace StockApi.WebApi.Controllers.v1
 {
-    [Route("api/user")]
+    [Route("api/v{version:apiVersion}/user")]
     [ApiController]
+    [ApiVersion("1.0")]
     public class UserController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -53,7 +54,6 @@ namespace StockApi.WebApi.Controllers
             var createUser = await _mediator.Send(request);
             var res = new ApiResponse<UserDto>((int) ErrorCode.SUCCESS, createUser);
             return Ok(res);
-           
         }
 
 
@@ -68,6 +68,5 @@ namespace StockApi.WebApi.Controllers
             var res = new ApiResponse<UserDto>((int) ErrorCode.SUCCESS, updateUser);
             return Ok(res);
         }
-
     }
 }

@@ -32,8 +32,10 @@ namespace StockApi.Application.Features.Auth.Commands.RefreshToken
             if (user == null)
                 throw new BusinessException("User not found");
 
+            await _refreshTokenRepository.RevokeAllUserTokensAsync(user.Id);
+            
             var newAccessToken = _jwtService.GenerateToken(user);
-             var refreshTokenEntity = new Domain.Entities.RefreshToken();
+            var refreshTokenEntity = new Domain.Entities.RefreshToken();
             refreshTokenEntity.MapFromUserAndTokenResponse(user, newAccessToken);
 
             await _refreshTokenRepository.CreateRefreshToken(refreshTokenEntity);

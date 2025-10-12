@@ -8,10 +8,11 @@ using StockApi.Application.Features.Stocks.Queries.GetStockById;
 using StockApi.Application.Features.Stocks.Queries.GetStocks;
 using StockApi.WebApi.Contracts.Common;
 
-namespace StockApi.WebApi.Controllers
+namespace StockApi.WebApi.Controllers.v1
 {
-    [Route("api/stock")]
+    [Route("api/v{version:apiVersion}/stock")]
     [ApiController]
+    [ApiVersion("1.0")]
     public class StockController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -66,7 +67,5 @@ namespace StockApi.WebApi.Controllers
             var res = new ApiResponse<StockDto>((int) ErrorCode.SUCCESS, update);
             return Ok(res);
         }
-      
-
     }
 }

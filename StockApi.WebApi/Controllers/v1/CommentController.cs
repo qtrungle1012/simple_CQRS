@@ -8,10 +8,11 @@ using StockApi.Application.Features.Comments.Queries.GetComment;
 using StockApi.Application.Features.Comments.Queries.GetCommentById;
 using StockApi.WebApi.Contracts.Common;
 
-namespace StockApi.WebApi.Controllers
+namespace StockApi.WebApi.Controllers.v1
 {
-    [Route("api/comment")]
+    [Route("api/v{version:apiVersion}/commet")]
     [ApiController]
+    [ApiVersion("1.0")]
     public class CommentController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -65,6 +66,5 @@ namespace StockApi.WebApi.Controllers
             var response = new ApiResponse<int>((int) ErrorCode.SUCCESS, result);
             return Ok(response);
         }
-
     }
 }
