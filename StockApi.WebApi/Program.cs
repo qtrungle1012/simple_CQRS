@@ -6,6 +6,8 @@ using StockApi.WebApi.Middleware;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using StockApi.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +35,24 @@ builder.Services.AddSwaggerDocumentation();
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+// using (var scope = app.Services.CreateScope())
+// {
+//     var services = scope.ServiceProvider;
+//     var logger = services.GetRequiredService<ILogger<Program>>();
+
+//     try
+//     {
+//         var context = services.GetRequiredService<ApplicationDbContext>();
+//         // database và chạy migrations
+//         context.Database.Migrate();
+//     }
+//     catch (Exception ex)
+//     {
+//         logger.LogError(ex, "An error occurred while migrating the database: {Message}", ex.Message);
+//         throw; // stop app if migration fails
+//     }
+// }
 
 if (app.Environment.IsDevelopment())
 {
