@@ -4,8 +4,23 @@ using StockApi.Infrastructure.Service;
 using StockApi.WebApi.Configuration;
 using StockApi.WebApi.Middleware;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// 
+builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
+{
+    // tự động đăng ký các repo, service và hasher trong Infrastructure
+    containerBuilder.RegisterAssemblyTypes(typeof(StockApi.Infrastructure.ConfigureServices).Assembly)
+    .Where(t => t.Name.EndsWith("Repository") || t.Name.EndsWith("Service") || t.Name.EndsWith("Hasher"))
+    .AsImplementedInterfaces()
+    .InstancePerLifetimeScope();
+
+
+});
 
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);

@@ -24,11 +24,11 @@ namespace StockApi.Infrastructure
                     .MigrationsHistoryTable("__EFMigrationsHistory_SqlServer")));
 
             // Đăng ký repository
-            services.AddScoped<IStockRepository, StockRepository>();
-            services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<ICommentRepository, CommentRepository>();
-            services.AddScoped<IPasswordHasher, PasswordHasher>();
-            services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            // services.AddScoped<IStockRepository, StockRepository>();
+            // services.AddScoped<IUserRepository, UserRepository>();
+            // services.AddScoped<ICommentRepository, CommentRepository>();
+            // services.AddScoped<IPasswordHasher, PasswordHasher>();
+            // services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
 
             services.Configure<JwtSettings>(options =>
@@ -42,7 +42,7 @@ namespace StockApi.Infrastructure
 
 
 
-            services.AddScoped<IJwtService, JwtService>();
+            // services.AddScoped<IJwtService, JwtService>();
 
             return services;
         }
