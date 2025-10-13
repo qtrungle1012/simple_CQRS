@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using StockApi.Domain.Common;
 using StockApi.Domain.Entities;
 using StockApi.Domain.Interfaces;
 using StockApi.Infrastructure.Data;
@@ -31,6 +32,14 @@ namespace StockApi.Infrastructure.Repository
         public async Task<Stock?> GetByIdAsync(int id)
         {
             return await _context.Stocks.Include(c => c.Comments).FirstOrDefaultAsync(x => x.Id == id);
+        }
+
+        public async Task<PageResponse<Stock>> GetPagedStocksAsync(int pageNumber, int pageSize)
+        {
+            var stocks = await _context.Stocks
+                            .FromSqlRaw("EXEC sp_GetStocksPaged @PageNumber = {0}, @PageSize = {1}", pageNumber, pageSize).ToListAsync();
+            var totalItems = await _context.Stocks.CountAsync();
+            return new PageResponse<Stock>(stocks, totalItems, pageNumber, pageSize);
         }
 
         public async Task<int> UpdateAsync(int id, Stock stock)

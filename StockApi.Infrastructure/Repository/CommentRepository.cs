@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using StockApi.Domain.Common;
 using StockApi.Domain.Entities;
 using StockApi.Domain.Interfaces;
 using StockApi.Infrastructure.Data;
@@ -33,6 +34,36 @@ namespace StockApi.Infrastructure.Repository
         {
             return await _context.Comments.FirstOrDefaultAsync(x => x.Id == id);
         }
+
+        public async Task<PageResponse<Comment>> GetPagedCommentsAsync(int pageNumber, int pageSize,
+                                                                        int? stockId = null,
+                                                                        int? userId = null,
+                                                                        string? keyword = null)
+        {
+            // var comments = await _context.Comments
+            //                 .FromSqlRaw("EXEC sp_GetCommentsPaged @PageNumber = {0}, @PageSize = {1}", pageNumber, pageSize)
+            //                 .ToListAsync();
+
+            // var totalItems = await _context.Comments.CountAsync();
+
+            // return new PageResponse<Comment>(comments, totalItems, pageNumber, pageSize);
+
+            var query = _context.Comments.AsQueryable();
+            if (stockId.HasValue) query = query.Where(c => c.StockId == stockId.Value);
+            if (userId.HasValue) query = query.Where(c => c.UserId == userId.Value);
+
+            if (!string.IsNullOrEmpty(keyword)) query = query.Where(c => c.Content.Contains(keyword));
+
+            var totalItems = await query.CountAsync();
+            var items = await query
+                .OrderBy(c => c.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return new PageResponse<Comment>(items, totalItems, pageNumber, pageSize);
+        }
+
 
         public async Task<int> UpdateAsync(int id, Comment comment)
         {

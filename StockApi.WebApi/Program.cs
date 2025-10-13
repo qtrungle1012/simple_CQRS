@@ -18,8 +18,6 @@ builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
     .Where(t => t.Name.EndsWith("Repository") || t.Name.EndsWith("Service") || t.Name.EndsWith("Hasher"))
     .AsImplementedInterfaces()
     .InstancePerLifetimeScope();
-
-
 });
 
 builder.Services.AddApplicationServices();

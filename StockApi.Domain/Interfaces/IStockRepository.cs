@@ -1,12 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using StockApi.Domain.Common;
 using StockApi.Domain.Entities;
 
 namespace StockApi.Domain.Interfaces
 {
     public interface IStockRepository : IGenericRepository<Stock>
     {
+        Task<PageResponse<Stock>> GetPagedStocksAsync(int pageNumber, int pageSize);
     }
 }

@@ -6,6 +6,8 @@ using StockApi.Application.Features.Comments.Commands.UpdateComment;
 using StockApi.Application.Features.Comments.DTOs;
 using StockApi.Application.Features.Comments.Queries.GetComment;
 using StockApi.Application.Features.Comments.Queries.GetCommentById;
+using StockApi.Application.Features.Comments.Queries.GetCommentsPaged;
+using StockApi.Domain.Common;
 using StockApi.WebApi.Contracts.Common;
 
 namespace StockApi.WebApi.Controllers.v1
@@ -63,8 +65,24 @@ namespace StockApi.WebApi.Controllers.v1
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _mediator.Send(new DeleteCommentCommand() { Id = id });
-            var response = new ApiResponse<int>((int) ErrorCode.SUCCESS, result);
+            var response = new ApiResponse<int>((int)ErrorCode.SUCCESS, result);
             return Ok(response);
         }
+        
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] GetCommentsPagedQuery getCommentsPagedQuery)
+        {
+            var result = await _mediator.Send(new GetCommentsPagedQuery() {
+                PageNumber = getCommentsPagedQuery.PageNumber,
+                PageSize = getCommentsPagedQuery.PageSize,
+                StockId = getCommentsPagedQuery.StockId,
+                UserId = getCommentsPagedQuery.UserId,
+                Keyword = getCommentsPagedQuery.Keyword
+            });
+            var response = new ApiResponse<PageResponse<CommentDto>>((int)ErrorCode.SUCCESS, result);
+            return Ok(response);
+
+        }
+
     }
 }

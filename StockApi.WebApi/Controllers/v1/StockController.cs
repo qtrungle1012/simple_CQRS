@@ -6,6 +6,8 @@ using StockApi.Application.Features.Stocks.Commands.UpdateStock;
 using StockApi.Application.Features.Stocks.DTOs;
 using StockApi.Application.Features.Stocks.Queries.GetStockById;
 using StockApi.Application.Features.Stocks.Queries.GetStocks;
+using StockApi.Application.Features.Stocks.Queries.GetStocksPaged;
+using StockApi.Domain.Common;
 using StockApi.WebApi.Contracts.Common;
 
 namespace StockApi.WebApi.Controllers.v1
@@ -64,8 +66,17 @@ namespace StockApi.WebApi.Controllers.v1
                 updateStockCommand.Id = id;
             }
             var update = await _mediator.Send(updateStockCommand);
-            var res = new ApiResponse<StockDto>((int) ErrorCode.SUCCESS, update);
+            var res = new ApiResponse<StockDto>((int)ErrorCode.SUCCESS, update);
             return Ok(res);
+        }
+        
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] GetStocksPagedQuery getStocksPagedQuery)
+        {
+            var result = await _mediator.Send(new GetStocksPagedQuery() {PageNumber= getStocksPagedQuery.PageNumber, PageSize = getStocksPagedQuery.PageSize});
+            var response = new ApiResponse<PageResponse<StockDto>>((int)ErrorCode.SUCCESS, result);
+            return Ok(response);
+
         }
     }
 }
