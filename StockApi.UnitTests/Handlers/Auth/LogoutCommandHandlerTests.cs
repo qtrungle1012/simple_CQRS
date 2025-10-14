@@ -3,7 +3,7 @@ using StockApi.Application.Features.Auth.Commands.Logout;
 using StockApi.Domain.Entities;
 using StockApi.Domain.Interfaces;
 
-namespace StockApi.UnitTests.Handlers
+namespace StockApi.UnitTests.Handlers.Auth
 {
     public class LogoutCommandHandlerTests
     {

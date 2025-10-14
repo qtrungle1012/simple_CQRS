@@ -23,9 +23,9 @@ namespace StockApi.Application.Features.Comments.Commands.CreateComment
                 .NotNull().WithMessage("StockId is required")
                 .GreaterThan(0).WithMessage("StockId must be greater than 0");
 
-            RuleFor(x => x.UserId)
-                .NotNull().WithMessage("UserId is required")
-                .GreaterThan(0).WithMessage("UserId must be greater than 0");
+            // RuleFor(x => x.UserId)
+            //     .NotNull().WithMessage("UserId is required")
+            //     .GreaterThan(0).WithMessage("UserId must be greater than 0");
         }
     }
 }

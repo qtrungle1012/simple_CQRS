@@ -1,5 +1,6 @@
 using StockApi.Application.Features.Comments.Commands.CreateComment;
 using StockApi.Application.Features.Comments.Commands.UpdateComment;
+using StockApi.Application.Features.Comments.DTOs;
 using StockApi.Domain.Entities;
 
 namespace StockApi.Application.Common.Mappings
@@ -20,6 +21,12 @@ namespace StockApi.Application.Common.Mappings
         {
             comment.Title = request.Title;
             comment.Content = request.Content;
+        }
+        public static void MapFromCreateDTOToCreateCommand(this CreateCommentCommand createCommentCommand, CreateCommentRequestDto createCommentRequestDto)
+        {
+            createCommentCommand.Title = createCommentRequestDto.Title;
+            createCommentCommand.Content = createCommentRequestDto.Content;
+            createCommentCommand.StockId = createCommentRequestDto.StockId;
         }
     }
 }

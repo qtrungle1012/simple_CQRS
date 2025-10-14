@@ -1,6 +1,9 @@
+using System.Security.Claims;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StockApi.Application.Common.Exceptions;
+using StockApi.Application.Common.Mappings;
 using StockApi.Application.Features.Comments.Commands.CreateComment;
 using StockApi.Application.Features.Comments.Commands.DeleteComment;
 using StockApi.Application.Features.Comments.Commands.UpdateComment;
@@ -40,11 +43,23 @@ namespace StockApi.WebApi.Controllers.v1
             return Ok(response);
         }
 
+        [Authorize]
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateCommentCommand createCommentCommand)
+        public async Task<IActionResult> Create([FromBody] CreateCommentRequestDto request)
         {
-           
-            var createdComment = await _mediator.Send(createCommentCommand);
+             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var username = User.Identity?.Name;
+
+            if (userId == null)
+                return Unauthorized("Missing user ID claim");
+
+            Console.WriteLine($"User: {username}, ID: {userId}");
+            
+            var command = new CreateCommentCommand();
+            command.MapFromCreateDTOToCreateCommand(request);
+            command.UserId = int.Parse(userId);
+
+            var createdComment = await _mediator.Send(command);
             var res = new ApiResponse<CommentDto>(ErrorCode.SUCCESS.Code, createdComment);
             return Ok(res);
            

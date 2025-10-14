@@ -7,7 +7,7 @@ using StockApi.Application.Interfaces.Security;
 using StockApi.Domain.Entities;
 using StockApi.Domain.Interfaces;
 
-namespace StockApi.UnitTests.Handlers
+namespace StockApi.UnitTests.Handlers.Auth
 {
     public class LoginCommandHandlerTests
     {
