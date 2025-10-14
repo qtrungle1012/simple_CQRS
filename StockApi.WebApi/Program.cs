@@ -41,7 +41,7 @@ var app = builder.Build();
 
 app.UseHangfireDashboard("/hangfire");
 
-// 🧹 Đăng ký job dọn token hết hạn — dùng DI, KHÔNG dùng static
+// Đăng ký job dọn token hết hạn — dùng DI, KHÔNG dùng static
 using (var scope = app.Services.CreateScope())
 {
     var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
