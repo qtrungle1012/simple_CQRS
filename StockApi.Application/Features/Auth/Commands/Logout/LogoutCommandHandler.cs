@@ -16,7 +16,7 @@ namespace StockApi.Application.Features.Auth.Commands.Logout
             var token = await _refreshTokenRepository.GetByTokenAsync(request.RefreshToken);
             if (token == null)
             {
-                throw new BusinessException("Invalid refresh token");
+                throw new ApiException(ErrorCode.INVALID_REFRESH_TOKEN);
             }
             await _refreshTokenRepository.InvalidateAsync(token);
 

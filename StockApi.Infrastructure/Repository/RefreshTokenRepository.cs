@@ -22,7 +22,7 @@ namespace StockApi.Infrastructure.Repository
 
         public async Task DeleteExpiredTokensAsync()
         {
-            var expiredTokens = await _context.RefreshTokens.Where(x => x.Expires < DateTime.UtcNow).ToListAsync();
+            var expiredTokens = await _context.RefreshTokens.Where(x => x.Expires < DateTime.UtcNow && !x.IsRevoked).ToListAsync();
             _context.RefreshTokens.RemoveRange(expiredTokens);
             await _context.SaveChangesAsync();
         }
@@ -48,12 +48,6 @@ namespace StockApi.Infrastructure.Repository
             }
 
             await _context.SaveChangesAsync();
-
         }
-
-        // public async  Task SaveChangesAsync()
-        // {
-        //     await _context.SaveChangesAsync();
-        // }
     }
 }

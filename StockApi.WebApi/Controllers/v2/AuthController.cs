@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using StockApi.Application.Common.Exceptions;
 using StockApi.Application.Features.Auth.Commands.Login;
 using StockApi.Application.Features.Auth.DTOs;
 using StockApi.WebApi.Contracts.Common;
@@ -25,7 +26,7 @@ namespace StockApi.WebApi.Controllers.v2
         {
 
             var tokenResponse = await _mediator.Send(request);
-            var response = new ApiResponse<TokenResponse>((int)ErrorCode.SUCCESS, tokenResponse);
+            var response = new ApiResponse<TokenResponse>(ErrorCode.SUCCESS.Code, tokenResponse);
             return Ok(response);
 
         }

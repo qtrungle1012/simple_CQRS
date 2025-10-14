@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using StockApi.Application.Common.Exceptions;
 using StockApi.Application.Features.Users.Commands.CreateUser;
 using StockApi.Application.Features.Users.Commands.DeleteUser;
 using StockApi.Application.Features.Users.Commands.UpdateUser;
@@ -27,7 +28,7 @@ namespace StockApi.WebApi.Controllers.v1
         public async Task<IActionResult> GetAll()
         {
             var users = await _mediator.Send(new GetUserQuery());
-            var response = new ApiResponse<List<UserDto>>((int)ErrorCode.SUCCESS, users);
+            var response = new ApiResponse<List<UserDto>>(ErrorCode.SUCCESS.Code, users);
             return Ok(response);
         }
 
@@ -35,7 +36,7 @@ namespace StockApi.WebApi.Controllers.v1
         public async Task<IActionResult> GetById(int id)
         {
             var user = await _mediator.Send(new GetUserByIdQuery() { Id = id });
-            var response = new ApiResponse<UserDto>((int)ErrorCode.SUCCESS, user);
+            var response = new ApiResponse<UserDto>(ErrorCode.SUCCESS.Code, user);
             return Ok(response);
         }
 
@@ -43,7 +44,7 @@ namespace StockApi.WebApi.Controllers.v1
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _mediator.Send(new DeleteUserCommand() { Id = id });
-            var response = new ApiResponse<int>((int) ErrorCode.SUCCESS, result);
+            var response = new ApiResponse<int>(ErrorCode.SUCCESS.Code, result);
             return Ok(response);
         }
 
@@ -52,7 +53,7 @@ namespace StockApi.WebApi.Controllers.v1
         {
            
             var createUser = await _mediator.Send(request);
-            var res = new ApiResponse<UserDto>((int) ErrorCode.SUCCESS, createUser);
+            var res = new ApiResponse<UserDto>(ErrorCode.SUCCESS.Code, createUser);
             return Ok(res);
         }
 
@@ -65,7 +66,7 @@ namespace StockApi.WebApi.Controllers.v1
                 request.Id = id;
             }
             var updateUser = await _mediator.Send(request);
-            var res = new ApiResponse<UserDto>((int) ErrorCode.SUCCESS, updateUser);
+            var res = new ApiResponse<UserDto>(ErrorCode.SUCCESS.Code, updateUser);
             return Ok(res);
         }
     }

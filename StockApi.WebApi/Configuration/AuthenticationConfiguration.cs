@@ -1,8 +1,8 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using StockApi.Application.Common.Exceptions;
 using StockApi.Infrastructure.Security;
-using StockApi.WebApi.Contracts.Common;
 
 namespace StockApi.WebApi.Configuration
 {
@@ -43,7 +43,7 @@ namespace StockApi.WebApi.Configuration
                         context.Response.ContentType = "application/json";
                         await context.Response.WriteAsJsonAsync(new 
                         { 
-                            Code = ErrorCode.UNAUTHORIZED, 
+                            Code = ErrorCode.UNAUTHENTICATED, 
                             Message = "Unauthorized access" 
                         });
                     },
@@ -53,7 +53,7 @@ namespace StockApi.WebApi.Configuration
                         context.Response.ContentType = "application/json";
                         await context.Response.WriteAsJsonAsync(new 
                         { 
-                            Code = ErrorCode.FORBIDDEN, 
+                            Code = ErrorCode.UNAUTHORIZED, 
                             Message = "Forbidden access" 
                         });
                     }

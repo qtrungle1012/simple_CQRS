@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using StockApi.Application.Common.Exceptions;
 using StockApi.Application.Features.Auth.Commands.Login;
 using StockApi.Application.Features.Auth.Commands.Logout;
 using StockApi.Application.Features.Auth.Commands.RefreshToken;
@@ -30,7 +31,7 @@ namespace StockApi.WebApi.Controllers.v1
         {
 
             var tokenResponse = await _mediator.Send(request);
-            var response = new ApiResponse<TokenResponse>((int)ErrorCode.SUCCESS, tokenResponse);
+            var response = new ApiResponse<TokenResponse>(ErrorCode.SUCCESS.Code, tokenResponse);
             return Ok(response);
 
         }
@@ -41,7 +42,7 @@ namespace StockApi.WebApi.Controllers.v1
         {
 
             var createUser = await _mediator.Send(request);
-            var res = new ApiResponse<UserDto>((int)ErrorCode.SUCCESS, createUser);
+            var res = new ApiResponse<UserDto>(ErrorCode.SUCCESS.Code, createUser);
             return Ok(res);
 
         }
@@ -52,7 +53,7 @@ namespace StockApi.WebApi.Controllers.v1
         {
 
             var tokenRefresh = await _mediator.Send(command);
-            var res = new ApiResponse<TokenResponse>((int)ErrorCode.SUCCESS, tokenRefresh);
+            var res = new ApiResponse<TokenResponse>(ErrorCode.SUCCESS.Code, tokenRefresh);
             return Ok(res);
         }
         [HttpPost("logout")]
@@ -60,7 +61,7 @@ namespace StockApi.WebApi.Controllers.v1
         {
 
             await _mediator.Send(command);
-            var res = new ApiResponse<string>((int)ErrorCode.SUCCESS, "Đăng xuất thành công");
+            var res = new ApiResponse<string>(ErrorCode.SUCCESS.Code, "Đăng xuất thành công");
             return Ok(res);
 
         }

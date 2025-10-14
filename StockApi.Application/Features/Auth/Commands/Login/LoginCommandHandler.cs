@@ -31,10 +31,10 @@ namespace StockApi.Application.Features.Auth.Commands.Login
         {
             var user = await _userRepository.GetByUsernameAsync(request.Username);
             if (user == null)
-                throw new BusinessException("Invalid username or password");
+                throw new ApiException(ErrorCode.INVALID_LOGIN_INFOMATION);
 
             if (!_passwordHasher.VerifyPassword(user.Password, request.Password))
-                throw new BusinessException("Invalid username or password");
+                throw new ApiException(ErrorCode.INVALID_LOGIN_INFOMATION);
             
             await _refreshTokenRepository.RevokeAllUserTokensAsync(user.Id);
 

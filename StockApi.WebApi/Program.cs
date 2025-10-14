@@ -1,13 +1,12 @@
 using StockApi.Application;
 using StockApi.Infrastructure;
-using StockApi.Infrastructure.Service;
 using StockApi.WebApi.Configuration;
 using StockApi.WebApi.Middleware;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using StockApi.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
+using Hangfire;
+using StockApi.Infrastructure.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,9 +23,13 @@ builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
 
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddHostedService<TokenCleanupService>();
+// builder.Services.AddHostedService<TokenCleanupService>();
 
 builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddHangfire(config =>
+    config.UseSqlServerStorage(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddHangfireServer();
 
 builder.Services.AddApiVersioningConfiguration();
 
@@ -35,6 +38,19 @@ builder.Services.AddSwaggerDocumentation();
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+app.UseHangfireDashboard("/hangfire");
+
+// 🧹 Đăng ký job dọn token hết hạn — dùng DI, KHÔNG dùng static
+using (var scope = app.Services.CreateScope())
+{
+    var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
+    recurringJobManager.AddOrUpdate<TokenCleanupJobService>(
+        "cleanup-expired-tokens",
+        job => job.ExecuteAsync(),
+        Cron.Daily
+    );
+}
 
 // using (var scope = app.Services.CreateScope())
 // {

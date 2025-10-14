@@ -12,14 +12,14 @@ namespace StockApi.Infrastructure.Data
         public DbSet<Comment> Comments { get; set; }
         public DbSet<User> User { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
+        // protected override void OnModelCreating(ModelBuilder modelBuilder)
+        // {
+        //     base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<User>()
-                .HasIndex(u => u.Username)
-                .IsUnique();
-        }
+        //     modelBuilder.Entity<User>()
+        //         .HasIndex(u => u.Username)
+        //         .IsUnique();
+        // }
 
     }
 

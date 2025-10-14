@@ -26,11 +26,11 @@ namespace StockApi.Application.Features.Auth.Commands.RefreshToken
         {
             var refreshToken = await _refreshTokenRepository.GetByTokenAsync(request.RefreshToken);
             if (refreshToken == null || refreshToken.IsRevoked || refreshToken.Expires < DateTime.UtcNow)
-                throw new BusinessException("Refresh token invalid or expired");
+                throw new ApiException(ErrorCode.TOKEN_INVALID);
 
             var user = await _userRepository.GetByIdAsync(refreshToken.UserId);
             if (user == null)
-                throw new BusinessException("User not found");
+                throw new ApiException(ErrorCode.USER_NOT_FOUND);
 
             await _refreshTokenRepository.RevokeAllUserTokensAsync(user.Id);
             
