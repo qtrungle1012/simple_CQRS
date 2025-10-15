@@ -25,3 +25,9 @@ publish/
 
 # Other
 Thumbs.db
+# Test results
+**/TestResults/
+**/coveragereport/
+
+# Docker
+docker-compose.override.yml
