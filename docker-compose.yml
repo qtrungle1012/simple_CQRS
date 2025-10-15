@@ -1,58 +1,20 @@
-version: '3.8'
+version: '3.9'
 
 services:
-  # SQL Server Service
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: stockapi_sqlserver
-    hostname: sqlserver
-    environment:
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=Lqt@1234
-      - MSSQL_PID=Developer
+  webapp:
+    image: trungle1012/stockapi:latest
+    container_name: stockapi
     ports:
-      - "14330:1433"
-    volumes:
-      - sqlserver_data:/var/opt/mssql
-    networks:
-      - stockapi_network
-    healthcheck:
-      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Lqt@1234" -Q "SELECT 1" -C || exit 1
-      interval: 15s
-      timeout: 10s
-      retries: 10
-      start_period: 60s
-
-  # Stock API Service
-  stockapi:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: stockapi_webapi
-    ports:
-      - "5000:8080"
-      - "5001:8081"
+      - "8080:80" # ánh xạ cổng
+    restart: always
     environment:
+      - ASPNETCORE_URLS=http://+:80 # Rất quan trọng để giao diện hiển thị
       - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=SimpleStockDockerDb;User ID=sa;Password=Lqt@1234;TrustServerCertificate=True;MultipleActiveResultSets=true
-      - JwtSettings__SecretKey=b7F9xT2vR8pQ1sL5dHPSSIEM90380fkds9e834kZ3mN6wJ0yC8v
-      - JwtSettings__Issuer=StockApi
-      - JwtSettings__Audience=StockApiClient
-      - JwtSettings__AccessTokenExpirationMinutes=15
-      - JwtSettings__RefreshTokenExpirationDays=7
-    depends_on:
-      sqlserver:
-        condition: service_healthy
-    networks:
-      - stockapi_network
-    restart: unless-stopped
 
-networks:
-  stockapi_network:
-    driver: bridge
-    name: stockapi_network
-
-volumes:
-  sqlserver_data:
-    name: stockapi_sqlserver_data
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtowerstockapi
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --cleanup --interval 60
+    restart: always

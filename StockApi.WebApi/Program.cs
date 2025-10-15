@@ -70,17 +70,20 @@ using (var scope = app.Services.CreateScope())
 //     }
 // }
 
-if (app.Environment.IsDevelopment())
-{
-    var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
-    app.UseSwaggerDocumentation(provider);
-}
+// if (app.Environment.IsDevelopment())
+// {
+//     var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
+//     app.UseSwaggerDocumentation(provider);
+// }
+
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 app.UseGlobalExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-
+app.Urls.Add("http://0.0.0.0:80");
 app.Run();
 public partial class Program { } 
