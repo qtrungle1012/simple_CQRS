@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <PreserveCompilationContext>true</PreserveCompilationContext>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
@@ -29,6 +31,13 @@
   <ItemGroup>
     <ProjectReference Include="..\StockApi.Infrastructure\StockApi.Infrastructure.csproj" />
     <ProjectReference Include="..\StockApi.Application\StockApi.Application.csproj" />
+  </ItemGroup>
+
+   <ItemGroup>
+    <None Update="..\StockApi.WebApi\bin\Debug\net8.0\StockApi.WebApi.deps.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>StockApi.WebApi.deps.json</Link>
+    </None>
   </ItemGroup>
 
 </Project>

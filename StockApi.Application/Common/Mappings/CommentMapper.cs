@@ -28,5 +28,6 @@ namespace StockApi.Application.Common.Mappings
             createCommentCommand.Content = createCommentRequestDto.Content;
             createCommentCommand.StockId = createCommentRequestDto.StockId;
         }
+        
     }
 }

@@ -10,5 +10,6 @@ namespace StockApi.Application.Features.Comments.DTOs
         public string Content { get; set; } = string.Empty;
         public DateTime CreateOn { get; set; } = DateTime.Now;
         public int? StockId { get; set; }
+        public int? UserId { get; set; }
     }
 }
