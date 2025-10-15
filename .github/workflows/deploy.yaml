@@ -2,7 +2,7 @@ name: CI/CD ASP.NET Core + Docker
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   build-and-deploy:
